@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skateboard World</title>
+    <style>
+        :root {
+            --primary-color: #ff5722;
+            --secondary-color: #2196f3;
+            --dark-color: #333;
+            --light-color: #f4f4f4;
+            --success-color: #4caf50;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: var(--light-color);
+        }
+        
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://i.ytimg.com/vi/O3jyvvxUzbE/maxresdefault.jpg') no-repeat center center/cover;
+            color: #fff;
+            text-align: center;
+            padding: 2rem;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+        }
+        
+        nav {
+            background-color: var(--dark-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+        
+        nav ul li {
+            padding: 1rem;
+        }
+        
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        section {
+            padding: 3rem 0;
+        }
+        
+        section h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+        }
+        
+        .history-content, .types-content, .culture-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .history-text, .types-text, .culture-text {
+            padding: 1rem;
+        }
+        
+        .history-image, .types-image, .culture-image {
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .history-image img, .types-image img, .culture-image img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.5s;
+        }
+        
+        .history-image img:hover, .types-image img:hover, .culture-image img:hover {
+            transform: scale(1.05);
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 2rem auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--dark-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            right: -12px;
+            background-color: var(--primary-color);
+            border: 4px solid var(--dark-color);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .left {
+            left: 0;
+        }
+        
+        .right {
+            left: 50%;
+        }
+        
+        .right::after {
+            left: -12px;
+        }
+        
+        .timeline-content {
+            padding: 20px 30px;
+            background-color: white;
+            position: relative;
+            border-radius: 6px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .skateboard-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .skateboard-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .skateboard-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .skateboard-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .skateboard-card-content {
+            padding: 1.5rem;
+        }
+        
+        .skateboard-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .culture-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            height: 250px;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 0.5rem;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--primary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            font-size: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .back-to-top.show {
+            opacity: 1;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .history-content, .types-content, .culture-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item::after {
+                left: 18px;
+            }
+            
+            .right {
+                left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Skateboard World</h1>
+        <p>Explore the history, types, and culture of skateboarding</p>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#history">History</a></li>
+            <li><a href="#types">Types</a></li>
+            <li><a href="#culture">Culture</a></li>
+        </ul>
+    </nav>
+    
+    <section id="history">
+        <div class="container">
+            <h2>History of Skateboarding</h2>
+            <div class="history-content">
+                <div class="history-text">
+                    <p>Skateboarding originated in the late 1940s and early 1950s in California, where surfers sought an activity to emulate surfing on land during times of flat waves. Early skateboards were rudimentary, often consisting of wooden boxes or planks with roller skate wheels attached.</p>
+                    <p>The first commercial skateboards appeared in 1959, marking the beginning of skateboarding's rise in popularity. In 1963, Makaha formed the first professional skateboard team, and the same year, the first skateboard competition was held in Hermosa, California.</p>
+                    <p>A significant revival occurred in the early 1970s with the introduction of polyurethane wheels, developed by Frank Nasworthy in 1972. These wheels provided better traction and maneuverability, leading to a resurgence in skateboarding's popularity.</p>
+                </div>
+                <div class="history-image">
+                    <img src="https://i.ytimg.com/vi/_5t0vCYB3Wk/maxresdefault.jpg" alt="Skateboarding Tricks">
+                </div>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h3>1950s</h3>
+                        <p>Skateboarding begins in California as "sidewalk surfing"</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <h3>1960s</h3>
+                        <p>First skateboard competitions and commercial boards appear</p>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h3>1970s</h3>
+                        <p>Polyurethane wheels revolutionize the sport; Z-Boys pioneer vertical skating</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <h3>1980s-90s</h3>
+                        <p>Street skating emerges; skateboarding culture influences fashion and music</p>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <h3>2000s-Present</h3>
+                        <p>Global recognition grows; skateboarding debuts in the 2020 Tokyo Olympics</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="types">
+        <div class="container">
+            <h2>Types of Skateboards</h2>
+            <div class="types-content">
+                <div class="types-image">
+                    <img src="https://m.media-amazon.com/images/I/71mFZdVyt2L._UF1000,1000_QL80_.jpg" alt="Standard Skateboard">
+                </div>
+                <div class="types-text">
+                    <p>Skateboarding encompasses a diverse range of board types, each tailored to specific riding styles and terrains. From standard popsicle decks to specialized longboards, the variety of skateboards available today reflects the sport's evolution and the diverse needs of its practitioners.</p>
+                    <p>Each type of skateboard offers unique characteristics in terms of deck shape, wheel size, truck width, and overall construction, allowing skaters to choose equipment that best suits their preferred style of riding.</p>
+                </div>
+            </div>
+            
+            <div class="skateboard-types">
+                <div class="skateboard-card">
+                    <img src="https://i.ebayimg.com/images/g/4uQAAOSwv0tVNVlZ/s-l1200.jpg" alt="Standard Skateboard">
+                    <div class="skateboard-card-content">
+                        <h3>Standard Skateboards</h3>
+                        <p>Versatile boards with a symmetrical shape, concave deck, and kicktails at both ends. Perfect for street skating and tricks.</p>
+                    </div>
+                </div>
+                <div class="skateboard-card">
+                    <img src="http://www.ownboard.net/cdn/shop/files/8C3A4448_1200x1200.jpg?v=1727663452" alt="Longboard">
+                    <div class="skateboard-card-content">
+                        <h3>Longboards</h3>
+                        <p>Longer and wider decks providing stability for cruising, downhill racing, and long-distance commuting.</p>
+                    </div>
+                </div>
+                <div class="skateboard-card">
+                    <img src="https://assets.bigcartel.com/product_images/402941841/Old+School+Skateboard.jpeg?auto=format&fit=max&w=2000" alt="Old School Skateboard">
+                    <div class="skateboard-card-content">
+                        <h3>Old School Skateboards</h3>
+                        <p>Inspired by 1970s-80s designs with wider nose and tail, flat-concave, and longer wheelbase. Great for pool and ramp skating.</p>
+                    </div>
+                </div>
+                <div class="skateboard-card">
+                    <img src="https://www.grlswirl.com/cdn/shop/files/IMG_2387_2048x.jpg?v=1746124508" alt="Cruiser Skateboard">
+                    <div class="skateboard-card-content">
+                        <h3>Cruiser Skateboards</h3>
+                        <p>Designed for transportation with bigger, softer wheels for a comfortable ride over rough surfaces.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="culture">
+        <div class="container">
+            <h2>Skateboarding Culture</h2>
+            <div class="culture-content">
+                <div class="culture-text">
+                    <p>Skateboarding culture has evolved from a niche pastime into a global phenomenon, characterized by its emphasis on creativity, individuality, and community. Originating in the 1940s and 1950s as an offshoot of surfing, skateboarding has developed a distinct identity that influences fashion, music, art, and social dynamics.</p>
+                    <p>Music plays a significant role in skateboarding culture, with genres like punk rock and hip hop providing the soundtrack to skate sessions. The "Tony Hawk's Pro Skater" video game series introduced many players to these genres, authentically representing the skate culture.</p>
+                    <p>Once perceived as a rebellious subculture, skateboarding has gained mainstream recognition, culminating in its inclusion in the Olympic Games. This shift has altered public perception, with the sport now attracting a younger audience and being set for inclusion in the Paris 2024 and Los Angeles 2028 Olympics.</p>
+                </div>
+                <div class="culture-image">
+                    <img src="https://geekireland.com/wp-content/uploads/2024/10/Skateboard-2-1200x675.jpg" alt="Skateboarding Culture">
+                </div>
+            </div>
+            
+            <div class="culture-gallery">
+                <div class="gallery-item">
+                    <img src="https://www.theskateclub.com/wp-content/uploads/2025/02/andrew-pons-l0iOHra9kNc-unsplash.jpg" alt="Skateboarding Trick">
+                    <div class="gallery-caption">The thrill of landing a trick</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://cms.skateboards.com/wp-content/uploads/2025/02/skateboard_tricks_101_how_to_perform_a_pop_shove-it.jpg" alt="Pop Shove-It">
+                    <div class="gallery-caption">Pop Shove-It technique</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://cdn.shopify.com/s/files/1/0557/5239/2813/files/Embrace_the_Challenge2.jpg?v=1725977170" alt="Advanced Skateboarding">
+                    <div class="gallery-caption">Advanced skateboarding tricks</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://www.skateboarding.com/.image/w_3840,q_auto:good,c_fill,ar_4:3/MTk2NzQ0NTg1MDYwMjk2MzIy/heelflip.jpg" alt="Heelflip">
+                    <div class="gallery-caption">Heelflip technique</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <p>&copy; 2024 Skateboard World. All rights reserved.</p>
+    </footer>
+    
+    <a href="#" class="back-to-top" id="backToTop">↑</a>
+    
+    <script>
+        // Back to top button functionality
+        const backToTopButton = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('show');
+            } else {
+                backToTopButton.classList.remove('show');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 60,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
